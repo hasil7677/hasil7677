@@ -12,11 +12,17 @@ agents** (what an autonomous system is permitted to do, and to claim).
 ---
 
 **[mimir](https://github.com/hasil7677/mimir)** — Local-first agent memory where the brain
-is an Obsidian vault you can open and edit. Scores **59.6% on the Agent Memory Benchmark**
-(personamem/32k, 351/589) using **~178 context tokens per query**, against 11,800–24,200 for
-comparable systems. Markdown as source of truth, DuckDB + embedded Qdrant underneath, BM25 +
-vector hybrid search fused with RRF, and a four-signal score that includes graph proximity
-through the vault's own wikilinks. Speaks MCP, runs with no server and no API key.
+is an Obsidian vault you can open and edit. Scores **47.7% on the Agent Memory Benchmark**
+(personamem/32k, 281/589) using **~178 context tokens per query**, against 11,800–24,200 for
+comparable systems. That number replaces a 59.6% I published and later found was a
+measurement artifact — the retraction and the arithmetic that exposed it are in the README,
+because a portfolio that never corrects itself isn't measuring anything. Chasing it down
+found the real bug: Gemini's thinking tokens were eating the output budget and truncating
+extraction to one fact per session. Fixing that is worth **+11.9 points** on a paired
+re-run, against a measured 70.7% perfect-memory ceiling. Markdown as source of truth,
+DuckDB + embedded Qdrant underneath, BM25 + vector hybrid search fused with RRF, and a
+four-signal score that includes graph proximity through the vault's own wikilinks. Speaks
+MCP, runs with no server and no API key.
 
 **[finLM](https://github.com/hasil7677/finLM)** — A governance layer for agents operating on
 financial systems. It decides what the agent may do and what it may claim, and the agent
@@ -41,5 +47,6 @@ its own S3 archive pointers, and deliberately no `tenant_id` label on any Promet
 
 ---
 
-Currently: pushing mimir from 59.6% toward 80% — the bottlenecks are diagnosed and written
-down, which is the interesting half.
+Currently: re-running mimir's full benchmark split with the extraction fix in place. The
+subset says 64.3%; the perfect-memory ceiling says the honest target is ~75%, not 80%.
+Knowing which half of the gap is unreachable is the interesting part.

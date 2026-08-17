@@ -45,6 +45,16 @@ Qdrant, Redis and Neo4j. A learning project, public for the design decisions: tw
 tenant isolation, updates that supersede rather than overwrite, GDPR erasure that follows
 its own S3 archive pointers, and deliberately no `tenant_id` label on any Prometheus metric.
 
+**[context-engineering-from-scratch](https://github.com/hasil7677/context-engineering-from-scratch)** —
+A RAG pipeline built raw before any library touches it: chunking, BM25 + vector fusion via
+RRF, cross-encoder reranking, lost-in-the-middle reordering, sentence-level NLI grounding.
+Two real bugs found by measuring instead of reading the code: ALL-CAPS section headers
+tanking the reranker's score, and NLI collapsing to "neutral" on multi-fact premises until
+scored per sentence. Same repo also holds `ai-engineer-study-guide/` — ten more notebooks
+covering pre-transformer ML through the frontier (autograd from scratch, attention,
+scaling laws, LoRA/RLHF/DPO, agents, GraphRAG), all execution-verified, no step skipped
+just because the model was small. Private for now.
+
 ---
 
 Currently: re-running mimir's full benchmark split with the extraction fix in place. The

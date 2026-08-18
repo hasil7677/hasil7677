@@ -83,12 +83,3 @@ Currently: got mimir onto the actual Agent Memory Benchmark leaderboard harness 
 not just an internal script. That's what caught the adapter bug above. The fix and the real
 51.3% are already public in the README; opening the PR to add mimir to the public
 leaderboard itself is next.
-
----
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=hasil7677&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" width="49%" alt="GitHub stats" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hasil7677&layout=compact&theme=tokyonight&hide_border=true" width="42%" alt="Top languages" />
-
-</div>

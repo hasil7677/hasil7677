@@ -1,4 +1,21 @@
-## Sahil Tamang
+<div align="center">
+
+# Sahil Tamang
+
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=20&pause=1000&color=7AA2F7&center=true&vCenter=true&width=650&lines=AI+engineer+in+Hyderabad;Building+memory+that+actually+recalls;Building+governance+agents+can%27t+talk+their+way+out+of" alt="Typing SVG" />
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/hasil7677)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://github.com/hasil7677)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://github.com/hasil7677)
+[![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black)](https://github.com/hasil7677)
+[![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logo=qdrant&logoColor=white)](https://github.com/hasil7677)
+[![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)](https://github.com/hasil7677)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://github.com/hasil7677)
+[![MCP](https://img.shields.io/badge/MCP-6b5ca5?style=flat-square)](https://github.com/hasil7677)
+
+</div>
+
+---
 
 AI engineer in Hyderabad. I build retrieval and agent systems, and I care about the parts
 that are easy to claim and hard to prove: whether the memory actually recalls the right
@@ -66,3 +83,12 @@ Currently: got mimir onto the actual Agent Memory Benchmark leaderboard harness 
 not just an internal script. That's what caught the adapter bug above. The fix and the real
 51.3% are already public in the README; opening the PR to add mimir to the public
 leaderboard itself is next.
+
+---
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api?username=hasil7677&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" width="49%" alt="GitHub stats" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hasil7677&layout=compact&theme=tokyonight&hide_border=true" width="42%" alt="Top languages" />
+
+</div>

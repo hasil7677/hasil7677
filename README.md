@@ -1,85 +1,45 @@
 <div align="center">
 
-# Sahil Tamang
+# Hi, I'm Sahil
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=20&pause=1000&color=7AA2F7&center=true&vCenter=true&width=650&lines=AI+engineer+in+Hyderabad;Building+memory+that+actually+recalls;Building+governance+agents+can%27t+talk+their+way+out+of" alt="Typing SVG" />
-
-[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/hasil7677)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://github.com/hasil7677)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://github.com/hasil7677)
-[![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black)](https://github.com/hasil7677)
-[![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logo=qdrant&logoColor=white)](https://github.com/hasil7677)
-[![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)](https://github.com/hasil7677)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://github.com/hasil7677)
-[![MCP](https://img.shields.io/badge/MCP-6b5ca5?style=flat-square)](https://github.com/hasil7677)
+**AI engineer building memory, guardrails and voice for AI agents.**
 
 </div>
 
----
+I build the parts of an agent stack that are easy to claim and hard to prove: whether the memory recalls the right thing, whether the guardrail holds when the agent argues with it, and what the latency really is. I measure before I claim, and I publish the corrections.
 
-AI engineer in Hyderabad. I build retrieval and agent systems, and I care about the parts
-that are easy to claim and hard to prove: whether the memory actually recalls the right
-thing, whether the guardrail actually holds when the agent argues with it, what the latency
-really is.
+## What I build
 
-Most of my work lands in one of two places: **memory for agents** (how a system remembers a
-person across sessions without dragging 20k tokens of context along) and **governance for
-agents** (what an autonomous system is permitted to do, and to claim).
+- **Memory for agents**: how a system remembers a person across sessions without stuffing the context window.
+- **Governance for agents**: what an autonomous system is allowed to do and to claim, enforced outside the model.
+- **Voice AI**: real-time speech in and speech out on a small consumer GPU.
 
----
+## Featured projects
 
-**[mimir](https://github.com/hasil7677/mimir)**: Local-first agent memory where the brain
-is an Obsidian vault you can open and edit. Scores **51.3% on the Agent Memory Benchmark**
-(personamem/32k, 302/589), measured by running the benchmark's own leaderboard harness
-end-to-end rather than trusting an internal script, using **219 measured context tokens
-per query** against 11,800–24,200 for comparable systems. That number has been wrong twice
-before and corrected both times in public: a 59.6% that turned out to be a measurement
-artifact, and a 47.7% that held until the real leaderboard harness (not an internal one)
-exposed a second bug: the benchmark adapter was discarding the engine's actual retrieved
-context and rebuilding a much poorer one, which alone was costing 18 points. Both fixes are
-in the README's own change log, because a portfolio that never corrects itself isn't
-measuring anything. The first fix, underneath both retractions, is the real lever: Gemini's
-thinking tokens were eating the output budget and truncating extraction to one fact per
-session; fixing it is worth +11.9 points on a paired re-run, against a measured 70.7%
-perfect-memory ceiling on this split. Markdown as source of truth, DuckDB + embedded Qdrant
-underneath, BM25 + vector hybrid search fused with RRF, and a four-signal score that
-includes graph proximity through the vault's own wikilinks. Speaks MCP, runs with no
-server and no API key.
+| Project | What it does | Stack |
+|---|---|---|
+| **[mimir](https://github.com/hasil7677/mimir)** | Local-first agent memory where the agent's brain is an Obsidian vault you can open and edit. Speaks MCP, runs with no server and no API key. Scored 51.3% on the Agent Memory Benchmark (`personamem/32k`) using 219 context tokens per query. | Python, MCP, Markdown, DuckDB, Qdrant, BM25 + vector hybrid search |
+| **[engram](https://github.com/hasil7677/engram)** | Multi-tenant memory middleware so chatbots and agents remember users across sessions. Semantic, working and graph memory behind one `memory_id`. | FastAPI, Qdrant, Redis, Neo4j, Celery, Docker |
+| **[orpheus](https://github.com/hasil7677/orpheus)** | Real-time voice-to-voice AI. Voice detection, speech-to-text and speech synthesis run locally on a 4 GB GPU; the LLM runs in the cloud. About 2 s from end of speech to first audio. | Python, Silero VAD, Moonshine ONNX, Kokoro ONNX, Groq |
+| **[warrant](https://github.com/hasil7677/warrant)** | An agent proposes an action, a declarative policy authorizes it, and the gate holds the credentials so the model never does. | Python, YAML policy, broker, FastAPI console |
+| **[finLM](https://github.com/hasil7677/finLM)** | A governance layer for agents on financial systems. It decides what the agent may do and may claim, wired to a live broker order path that has never run on a funded account. | Python, MCP, risk gate, red-team tests |
+| **[second-brain-rag](https://github.com/hasil7677/second-brain-rag)** | Hybrid RAG over an Obsidian-style knowledge graph for insurance underwriting, where wikilinks pull connected concepts into context. | Python, BM25, BGE-M3, RRF, wikilink graph |
 
-**[finLM](https://github.com/hasil7677/finLM)**: A governance layer for agents operating on
-financial systems. It decides what the agent may do and what it may claim, and the agent
-doesn't get a vote. Risk gate red-teamed with 4 bypasses found and fixed, 119 tests, a
-backtester over ~7M rows of survivorship-corrected NSE data, and 15 tools exposed over MCP.
-Zero orders ever placed, by design.
+## Tech stack
 
-**[orpheus](https://github.com/hasil7677/orpheus)**: Real-time voice AI with VAD, speech
-recognition and synthesis all running locally on a 4GB GPU (Silero + Moonshine ONNX + Kokoro
-ONNX), with only the LLM in the cloud. Sub-second turnaround; the console prints per-stage
-STT / LLM-TTFT / TTS-TTFA timings so the claim is checkable.
+**Languages:** Python, TypeScript  
+**Agents & protocols:** MCP, tool-calling agents, policy gates  
+**Retrieval & memory:** BM25, BGE-M3, Qdrant, DuckDB, Redis, Neo4j, reciprocal rank fusion  
+**Voice:** Silero VAD, Moonshine, Kokoro (ONNX)  
+**Backend & infra:** FastAPI, Postgres, Docker, GitHub Actions
 
-**[second-brain-rag](https://github.com/hasil7677/second-brain-rag)**: Hybrid RAG over an
-Obsidian-style knowledge graph, applied to insurance underwriting. BM25 + BGE-M3 fused with
-RRF, then enriched by walking wikilinks up to two hops before the model answers. Built on
-Google's Open Knowledge Format. This is where the retrieval approach behind mimir started.
+## Currently
 
-**[engram](https://github.com/hasil7677/engram)**: Multi-tenant memory middleware over
-Qdrant, Redis and Neo4j. A learning project, public for the design decisions: two-level
-tenant isolation, updates that supersede rather than overwrite, GDPR erasure that follows
-its own S3 archive pointers, and deliberately no `tenant_id` label on any Prometheus metric.
+- Closing the gap on the Agent Memory Benchmark: mimir is at 51.3% on the real leaderboard harness, and the top published entries are well ahead.
+- Finishing orpheus.
+- Open to AI engineer roles in agent memory, MCP tooling and voice AI.
 
-**[context-engineering-from-scratch](https://github.com/hasil7677/context-engineering-from-scratch)**:
-A RAG pipeline built raw before any library touches it: chunking, BM25 + vector fusion via
-RRF, cross-encoder reranking, lost-in-the-middle reordering, sentence-level NLI grounding.
-Two real bugs found by measuring instead of reading the code: ALL-CAPS section headers
-tanking the reranker's score, and NLI collapsing to "neutral" on multi-fact premises until
-scored per sentence. Same repo also holds `ai-engineer-study-guide/`: ten more notebooks
-covering pre-transformer ML through the frontier (autograd from scratch, attention,
-scaling laws, LoRA/RLHF/DPO, agents, GraphRAG), all execution-verified, no step skipped
-just because the model was small. Private for now.
+## Contact
 
----
-
-Currently: got mimir onto the actual Agent Memory Benchmark leaderboard harness end-to-end,
-not just an internal script. That's what caught the adapter bug above. The fix and the real
-51.3% are already public in the README; opening the PR to add mimir to the public
-leaderboard itself is next.
+- X: [@tamang62182](https://x.com/tamang62182)
+- GitHub: [hasil7677](https://github.com/hasil7677)
